@@ -1,0 +1,1 @@
+globalThis.__RAFFLE_SHARE_ASSETS={"assets/machine-blank-prize-v1.png": "assets/machine-frame.png", "assets/machine.png": "assets/machine.png", "assets/machine-blank-reels-v1.png": "assets/reels.png", "assets/gems.png": "assets/gems.png", "assets/happy.png": "assets/happy.png", "assets/puppet.png": "assets/puppet.png", "assets/venues.png": "assets/venues.png"};

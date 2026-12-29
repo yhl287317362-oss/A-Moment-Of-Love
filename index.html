@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>此刻，见证幸福 · 婚礼首页</title>
+<style>
+:root{font-family:"Microsoft YaHei",sans-serif;color:#594940;background:#f6f3ef}*{box-sizing:border-box}body{margin:0}header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid #ded4c8;background:#fffdfa}header strong{font-size:20px}small{font-size:12px;font-weight:400;margin-left:10px;color:#9b8270}header>div{display:flex;gap:10px}button,.button{font:inherit;font-size:13px;color:#665144;border:1px solid #d8c7b8;border-radius:8px;background:#fffdfa;padding:10px 14px;cursor:pointer;display:inline-block}button:hover,.button:hover{background:#eee3d8}button:focus-visible,input:focus-visible{outline:3px solid #bb8b5c}main{display:grid;grid-template-columns:minmax(0,1fr) 290px;height:calc(100dvh - 70px)}.workspace{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 22px;background:#e8e2dc;overflow:hidden}#viewport{position:relative;flex:none;box-shadow:0 8px 35px #68513d20;overflow:hidden}#stage{width:1920px;height:1080px;position:absolute;transform-origin:top left;background:#f5eae4;overflow:hidden}.item{position:absolute;touch-action:none;user-select:none;cursor:move}.item img{display:block;width:100%;height:100%;pointer-events:none;user-select:none}.item.selected{outline:3px solid #a7734a;outline-offset:6px}.handle{position:absolute;right:-17px;bottom:-17px;width:26px;height:26px;border:4px solid white;border-radius:50%;background:#a7734a;cursor:nwse-resize;box-shadow:0 0 0 2px #a7734a;touch-action:none}.tag{position:absolute;top:-40px;left:0;background:#a7734a;color:white;padding:5px 10px;border-radius:5px;font-size:20px;white-space:nowrap}.hint{font-size:12px;color:#88796b;text-align:center;margin:18px 0 0}aside{padding:22px;background:#fffdfa;overflow:auto;border-left:1px solid #dfd4c8}h2{font-size:18px;margin:0 0 12px}h3{font-size:14px;margin:24px 0 12px}.muted{font-size:12px;color:#978578;line-height:1.8}#layers{display:flex;gap:7px;margin-top:18px}#layers button{padding:9px 11px}#layers button.active{background:#ead7c4;border-color:#b38a64}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}label{font-size:12px;color:#8a7463}input[type=number]{display:block;width:100%;padding:10px 8px;border:1px solid #daccbe;border-radius:6px;margin-top:6px;color:#594940;background:white;font:inherit}.rangeLabel{display:block;margin:20px 0}input[type=range]{display:block;width:100%;margin-top:12px;accent-color:#af7c51}input[type=color]{display:block;width:100%;height:35px;margin-top:8px;border:1px solid #ddd0c0;background:transparent}aside>button{width:100%;margin:5px 0}.primary{background:#9c7153;color:white;border-color:#9c7153}.primary:hover{background:#865c40}#status{font-size:12px;line-height:1.8;color:#9a7458}.preview header,.preview aside,.preview .hint{display:none}.preview main{height:100dvh;display:block}.preview .workspace{height:100%;padding:0;background:#f5eae4}.preview .item{cursor:default}.preview .item.selected{outline:none}.preview .handle,.preview .tag{display:none}#back{position:fixed;top:16px;right:16px;z-index:10;opacity:.85}@media(max-width:850px){header{height:auto;min-height:70px;padding:12px;gap:12px;flex-wrap:wrap}header>div{gap:5px;flex-wrap:wrap}main{height:auto;display:flex;flex-direction:column}.workspace{min-height:50dvh;padding:20px 12px}aside{border-top:1px solid #ddd}.preview main{height:100dvh}.hint{max-width:90%}}
+
+</style>
+<style>
+[hidden]{display:none!important}#home{min-height:100vh;background:linear-gradient(130deg,#faf6f1,#f5e8e3)}#home nav{display:flex;align-items:center;gap:18px;padding:18px 5vw;background:#fffcf8;border-bottom:1px solid #eaded2}#home nav button{margin-left:auto}#home nav span{font-size:13px;color:#aa8b72}.homeContent{max-width:1000px;margin:auto;padding:30px 24px 60px}.intro h1{font-family:serif;font-size:32px;font-weight:500;margin:10px 0}.intro p{color:#9c8170}.card{background:#fffdfa;border:1px solid #e5d7c9;border-radius:16px;padding:25px;margin:22px 0;box-shadow:0 5px 20px #80604506}.formRow{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:15px 0}#home label{display:block}select,textarea{font:inherit;color:#594940;background:#fff;border:1px solid #daccbe;border-radius:6px;padding:10px;max-width:100%}select,textarea{display:block;width:100%;margin-top:7px}textarea{resize:vertical}#home input[type=number],#home input[type=text]{font:inherit;width:100%;border:1px solid #daccbe;border-radius:6px;padding:10px;margin-top:6px;color:#594940}#home .switch{display:flex;align-items:center;gap:8px;margin-top:20px;font-size:14px}.switch input{accent-color:#a47455;width:18px;height:18px}.summary{font-size:13px;color:#976946;background:#f6ede3;padding:12px;border-radius:8px}.prizeRow{display:grid;grid-template-columns:minmax(120px,1fr) 110px auto;gap:12px;align-items:end;padding:14px 0;border-bottom:1px solid #eee4da;margin-bottom:12px}.prizeButtons{display:flex;gap:4px}.prizeButtons button{padding:10px}button:disabled{opacity:.4;cursor:default}.actions{display:flex;gap:10px;flex-wrap:wrap}#settingsStatus{min-height:25px;font-size:14px;color:#a44e44}#drawTools{position:fixed;left:16px;top:16px;right:16px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;z-index:15;padding:10px 14px;background:#fffdf5ed;border:1px solid #e4d5c3;border-radius:12px;box-shadow:0 4px 20px #785a3420}#drawTools label{display:flex;align-items:center;gap:8px}#currentPrize{width:160px;margin:0}.drawNote{font-size:11px;color:#9d8b7c}.drawMode #back{display:none}dialog{width:min(680px,92vw);max-height:85vh;border:1px solid #dbc8b3;border-radius:16px;padding:25px;color:#594940;background:#fffdfa}dialog::backdrop{background:#3b302a70}.dialogHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.dialogHead h2{margin:0}#historyRows{max-height:45vh;overflow:auto;margin:18px 0}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}td,th{padding:12px 8px;border-bottom:1px solid #eaded2}.empty{padding:32px;text-align:center;color:#a58a76}.recordNumber{font-size:20px;font-weight:bold;color:#a15854}@media(max-width:600px){.prizeRow{grid-template-columns:1fr 80px}.prizeButtons{grid-column:1/-1}.formRow{grid-template-columns:1fr}.homeContent{padding:20px 12px}.card{padding:18px}}
+
+</style>
+<style>
+/* SVG和原图共用机身尺寸，透明区域不截获鼠标事件。 */
+.prize-selector{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;user-select:none}
+.prize-selector .prize-hit{pointer-events:none;touch-action:none;outline:none}
+.preview .prize-selector .prize-hit{pointer-events:all}
+.prize-selector .prize-hit:focus-visible{stroke:#fff1c9;stroke-width:4;stroke-dasharray:10 7}
+.prize-selector text{pointer-events:none}
+
+</style>
+<style>
+/* 条带位移与减速曲线改编自 flixrp/HTML-slot-machine-example 的 scroll 动画。 */
+.machine-reels{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.reel-window{width:190px;height:350px;overflow:hidden;position:relative;pointer-events:none;--item-height:250px;mask-image:linear-gradient(transparent,black 23%,black 77%,transparent)}
+.reel-col{position:relative;top:-200px;transform:translateY(calc((3 - var(--rows))*var(--item-height)));will-change:transform}
+.reel-icon{width:190px;height:var(--item-height);display:flex;align-items:center;justify-content:center;font:normal bold 240px/250px Cambria,'Times New Roman',serif;color:#b93649;-webkit-text-stroke:2px #b93649;text-shadow:0 2px 0 #fff3e1;user-select:none;font-variant-numeric:lining-nums tabular-nums}
+/* 字形单独做弧面透视，条带仍沿原轨道滚动，停轮时不会跳动。 */
+.reel-glyph{display:block;transform-origin:center center;transform:translateY(-2px);backface-visibility:hidden}
+.reel-window-0 .reel-glyph{transform:translateY(-2px) perspective(700px) rotateY(12deg) rotateZ(-1.5deg) scaleX(.96)}
+.reel-window-2 .reel-glyph{transform:translateY(-2px) perspective(700px) rotateY(-12deg) rotateZ(1.5deg) scaleX(.96)}
+@keyframes wedding-reel-scroll{to{transform:translateY(0)}}
+.machine-reels .draw-hit{pointer-events:none;outline:none;touch-action:manipulation}
+.drawMode .machine-reels .draw-hit{pointer-events:all;cursor:pointer}
+.drawMode .machine-reels .draw-hit[aria-disabled=true]{cursor:not-allowed}
+.machine-reels .draw-hit:focus-visible{stroke:#ffe8ae;stroke-width:6;stroke-dasharray:12 8}
+.drawMode.is-drawing .prize-hit{pointer-events:none!important}
+#drawFeedback{color:#9e5351;font-size:14px;min-width:160px;font-weight:bold}
+
+</style>
+<style>
+/* 画布始终在机身与角色后方，透明区域不会拦截鼠标操作。 */
+#celebrationCanvas{position:absolute;inset:0;width:1920px;height:1080px;z-index:0;pointer-events:none}
+.reel-celebration-glow{opacity:0;pointer-events:none}
+.is-celebrating .reel-celebration-glow{animation:reel-gold-glow 1400ms ease-out both}
+.is-celebrating .reel-icon{animation:reel-winner-emphasis 700ms cubic-bezier(.22,.7,.3,1) both;transform-origin:50% 50%}
+@keyframes reel-winner-emphasis{0%{transform:scale(1)}35%{transform:scale(1.08)}70%{transform:scale(.995)}100%{transform:scale(1)}}
+@keyframes reel-gold-glow{0%{opacity:0}22%{opacity:.62}65%{opacity:.24}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.is-celebrating .reel-icon{animation:none}.is-celebrating .reel-celebration-glow{animation:reel-gold-glow 1000ms ease-out both}}
+
+</style>
+<style>
+/* 主页面只放背景和三个入口；抽奖页保留独立中奖记录小入口。 */
+#landing{position:relative;min-height:100dvh;display:grid;place-items:center;background:#f6ece2 url("assets/champagne.jpeg") center/cover no-repeat;overflow:hidden}
+#landing::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff9f445,#fff7ed20,#fff9f440);pointer-events:none}
+#landing::after{content:"";position:absolute;inset:clamp(18px,3vw,52px);border:1px solid #b9935c65;border-radius:4px;box-shadow:0 0 0 8px #fff9ed20,inset 0 0 0 6px #fff9ed20;pointer-events:none}
+.menuButtons{position:relative;z-index:1;display:flex;flex-direction:column;gap:22px;width:clamp(260px,23vw,380px)}
+.menuButtons button,.menuButtons a{display:grid;place-items:center;min-height:72px;text-decoration:none;font-family:'Microsoft YaHei',sans-serif;font-size:23px;letter-spacing:.18em;text-indent:.18em;color:#88663f;border:1px solid #c8a571;background:linear-gradient(135deg,#fffdf3e8,#f6e8d6df);border-radius:12px;box-shadow:0 6px 18px #8a62351a,inset 0 1px 0 #fff;transition:transform .18s,box-shadow .18s,background .18s;cursor:pointer}
+.menuButtons .menuPrimary{min-height:92px;font-size:30px;font-weight:600;color:#fffdf5;border-color:#b98f54;background:linear-gradient(120deg,#c09963,#a97e49);text-shadow:0 1px 2px #805c32;box-shadow:0 9px 25px #91622e35,inset 0 1px 0 #e6cba3}
+.menuButtons button:hover,.menuButtons a:hover{transform:translateY(-2px);box-shadow:0 10px 24px #8a62352b,inset 0 1px 0 #fff}
+.menuButtons button:focus-visible,.menuButtons a:focus-visible{outline:3px solid #a57540;outline-offset:5px}
+#home nav #settingsBack{margin-left:auto}#home nav #historyHome{margin-left:0}.newRound{margin-top:32px!important}.newRound button{color:#a34f45;border-color:#d3aaa0}
+/* 现场常驻控件收在角落，详情按需展开，号码区域不受面板遮挡。 */
+#drawTools{left:auto;right:16px;top:16px;max-width:min(430px,calc(100vw - 32px));display:block;padding:7px;background:#fffdf7d9;box-shadow:0 3px 16px #785a3410;opacity:.72;transition:opacity .2s}
+#drawTools:hover,#drawTools:focus-within{opacity:1}.drawActions{display:flex;gap:5px;justify-content:flex-end}.drawActions button{padding:8px 10px;font-size:12px;background:#fffaf3c9}
+#drawDetails{padding:14px 8px 6px;display:flex;flex-direction:column;gap:12px;border-top:1px solid #eadbc9;margin-top:8px}#drawDetails label{display:flex;gap:10px;align-items:center}#drawDetails .drawNote{max-width:330px;line-height:1.7}
+@media(max-width:600px){.menuButtons{gap:17px}.menuButtons button,.menuButtons a{min-height:62px;font-size:21px}.menuButtons .menuPrimary{min-height:80px;font-size:26px}#home nav{gap:8px;flex-wrap:wrap}}
+
+</style>
+<style>
+.ambient,.plinth,.ledger,.victory,.raiment,.crown,.switchPrize,.prizeStatus,.waver,.petHappy,.love{display:none}
+.drawMode :is(.ambient,.plinth,.ledger,.victory,.raiment,.switchPrize,.prizeStatus,.waver){display:block}
+.drawMode #stage{isolation:isolate}
+.ambient,.plinth{position:absolute;pointer-events:none}
+.ambient{inset:0;background:radial-gradient(ellipse at 50% 43%,#fffdf0d9 10%,#fff7ed4d 50%,#bf704521),url("assets/champagne.jpeg") center/cover;opacity:.76}
+.plinth{bottom:9%;width:58%;height:11%;left:21%;background:radial-gradient(ellipse,#85442047,transparent 69%)}
+.item[data-key=machine]{transition:filter .6s}
+.item[data-key=machine]>img{filter:drop-shadow(0 13px 12px #81532928)}
+.raiment,.orn,.orn img,.petBody,.petHappy,.waver{position:absolute;pointer-events:none;inset:0}
+.raiment{z-index:-1}.raiment.right{transform:scaleX(-1)}
+.orn{inset:auto;aspect-ratio:1;overflow:hidden;transition:transform .65s cubic-bezier(.2,.88,.26,1.18),opacity .42s;opacity:0;transform:scale(.68)}
+.item .orn img{width:200%;height:200%;max-width:none}
+.orn.wing{width:54%;left:-33%;top:11%;transform-origin:95% 87%}
+.orn.roses{width:51%;left:-29%;top:41%;transform-origin:98% 85%}
+.orn.drop{width:29%;left:-9%;top:24%;transform-origin:50% 0}
+.orn.crown{width:29%;top:-14%;left:35.5%;transform-origin:50% 85%;z-index:1}
+[data-tier="5"] .crown,.item:is([data-tier="4"],[data-tier="5"]) .wing,.item:not([data-tier="1"],[data-tier="2"]) .roses,.item:not([data-tier="1"]) .drop{opacity:1;transform:scale(1)}
+.drawMode [data-tier="5"] .crown{display:block}
+.item:is([data-tier="4"],[data-tier="5"]) .drop{left:-15%;top:30%}
+.drawMode [data-tier="5"]::before{content:'';position:absolute;inset:-18%;z-index:-2;background:repeating-conic-gradient(#ffce7000 0deg,#ffcf7766 2deg,#ffe6af00 5deg,transparent 10deg);mask-image:radial-gradient(#000 35%,transparent 70%);animation:sunTurn 95s linear infinite;pointer-events:none}
+@keyframes sunTurn{to{transform:rotate(360deg)}}
+.switchPrize{position:absolute;top:6.5%;width:7%;aspect-ratio:1;line-height:.7;font:42px/.65 Georgia;border-radius:50%;padding:0 0 6px;color:#965c2a;background:#fff8e9df;border:2px solid #e3bf8c;box-shadow:0 4px 14px #985e3226}
+.switchPrize.left{left:13%}.switchPrize.right{right:13%}
+.is-drawing .switchPrize,.spotlight #drawTools{visibility:hidden}
+.prizeStatus{position:absolute;top:102%;left:10%;width:80%;font-size:29px;text-align:center;color:#974138}
+.ledger{--wine:#943948;position:absolute;left:42px;top:30px;z-index:6;width:418px;padding:0 0 15px;color:#623d2f;filter:drop-shadow(0 12px 18px #36161e33);transition:filter .45s}
+[data-hall="2"] .ledger{--wine:#356451}
+[data-hall="3"] .ledger{--wine:#77476c}
+[data-hall="4"] .ledger{--wine:#1e375e}
+[data-hall="5"] .ledger{--wine:#861832}
+.ledger:before{content:'';position:absolute;z-index:-1;inset:68px 10px 0;border:3px solid #c08a4e;border-radius:18px 18px 35px 35px;background:linear-gradient(100deg,#f6deb9,#fffcf3 18%,#fff7ea 68%,#f8e8cd);box-shadow:inset 0 0 0 3px #fff6da,inset 0 0 0 4px #dcb579}
+.ledgerTitle{position:relative;height:102px;display:grid;place-items:end center}
+.ledgerTitle svg{width:100%;position:absolute;top:0;left:0;filter:drop-shadow(0 5px 4px #5c351647)}
+.ledgerTitle strong{position:relative;color:#fff2c8;font:700 43px/1.2 "KaiTi","STKaiti","SimSun",serif;letter-spacing:7px;padding:0 0 12px 7px;text-shadow:0 2px 1px #50201d93}
+.ledgerRows{max-height:363px;overflow:auto;overscroll-behavior:contain;padding:0 9px 2px;margin:8px 18px 0;scrollbar-width:thin;scrollbar-color:#c5945b transparent}
+.ledgerGroup{padding:8px 0 6px}
+.ledgerLabel,.totalWins{display:flex;justify-content:center;align-items:center;gap:12px;color:var(--wine);font:700 28px/1.2 "Microsoft Yahei",sans-serif;letter-spacing:3px;text-align:center;overflow-wrap:anywhere}
+.ledgerLabel:before,.ledgerLabel:after{content:'';background:linear-gradient(90deg,transparent,#b88649);height:11px;width:72px;flex-shrink:1;clip-path:polygon(0 41%,84% 41%,92% 0,100% 50%,92% 100%,84% 59%,0 59%)}
+.ledgerLabel:after{transform:scaleX(-1)}
+.tickets{margin-top:9px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.ticket{border-radius:16px;border:1.5px solid #d9b482;min-width:108px;position:relative;padding:3px 11px 6px;line-height:1.13;font:bold 42px/1.16 Georgia,serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:1px;color:var(--wine);background:linear-gradient(178deg,#fff,#fff3dc);box-shadow:0 3px 4px #9c682721,inset 0 0 0 2px #fffdf3}
+.tickets .ticket:only-child{font-size:56px;min-width:180px}
+.ticket span{position:absolute;right:-3px;top:-5px;display:grid;place-items:center;width:25px;height:25px;background:#95313f;border-radius:50%;font:23px/1 Arial;color:#fff;opacity:0;transition:opacity .15s}
+.ticket:is(:hover,:focus-visible) span{opacity:1}
+.ticket:is(:hover,:focus-visible){border-color:var(--wine);background:#fff}
+.totalWins{margin:9px 0 1px;font:21px/1.35 'Microsoft Yahei';letter-spacing:2px;color:#8b613a}
+.totalWins:before,.totalWins:after{content:'✦';font-size:15px;color:#c39250}
+
+.undoBox{width:min(450px,94vw);font-size:15px;line-height:1.7}.undoBox p{color:#a1313d;font-weight:bold;font-size:23px;margin:12px 0}.undoBox footer{display:flex;gap:8px;justify-content:end;margin-top:24px}.undoBox button:last-child{background:#a1313d;color:white}
+@media(min-width:850px){.prizeRow{grid-template-columns:minmax(120px,1fr) 90px 122px auto}}
+.petBody,.petHappy{transform-origin:50% 99%;filter:drop-shadow(0 12px 7px #88503d27)}
+.drawMode .petBody{animation:breathe 3.4s ease-in-out infinite}
+.drawMode .item[data-key=cat] .petBody{animation-delay:-1.3s}
+@keyframes breathe{50%{transform:translateY(-.45%) rotate(.75deg)}}
+.trunk,.foreleg{position:absolute;pointer-events:none;display:block}
+.trunk{inset:0;width:100%;height:100%}
+.assembled>img{visibility:hidden}
+.foreleg{transform:rotate(-38deg)}
+.cat .foreleg{transform:rotate(-48deg)}
+.is-drawing{--wave-period:1.6s}
+.is-drawing .foreleg{animation:puppyWave var(--wave-period) cubic-bezier(.42,0,.54,1) infinite}
+.is-drawing .cat .foreleg{animation:kittenWave var(--wave-period) .18s cubic-bezier(.42,0,.54,1) infinite}
+@keyframes puppyWave{0%,100%{transform:rotate(-38deg)}47%{transform:rotate(-63deg)}}
+@keyframes kittenWave{0%,100%{transform:rotate(-48deg)}54%{transform:rotate(-67deg)}}
+.is-drawing .item[data-key=dog] .petBody{animation:waveLean var(--wave-period) ease-in-out infinite}
+.is-drawing .item[data-key=cat] .petBody{animation:waveLean var(--wave-period) ease-in-out .18s infinite}
+@keyframes waveLean{58%{transform:translateY(-.85%) rotate(-1.15deg)}}
+@keyframes hop{50%{transform:translateY(-2.2%) rotate(-1.5deg)}}
+
+.delight .petBody{visibility:hidden}.delight .petHappy{display:block;overflow:hidden;animation:cheer .78s ease-in-out 3,hop 1.9s ease-in-out 2.34s infinite}
+.item .petHappy img{width:200%;height:100%}.petHappy.cat img{margin-left:-100%}
+@keyframes cheer{0%,100%{transform:translateY(0)}40%{transform:translateY(-14%) rotate(4deg) scale(1.08)}75%{transform:translateY(0)}}
+.delight .love{display:block;position:absolute;left:15%;top:9%;color:#d75a68;font-size:49px;animation:hearts 1.6s ease-out infinite;opacity:0}
+.delight .love1{left:73%;color:#ffd572;animation-delay:.3s}.delight .love2{left:45%;animation-delay:.66s}
+@keyframes hearts{15%{opacity:1}100%{opacity:0;transform:translate(18px,-128px) scale(.48) rotate(23deg)}}
+
+.victory{position:absolute;inset:0;z-index:10;cursor:pointer}
+.spotlight:not(.returning) .item[data-key=machine],.spotlight:not(.returning) .ledger{filter:blur(16px);pointer-events:none}
+.victory:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,#431020ed 0%,#650f26e6 24%,#471627bd 57%,#35121b9e);animation:fadeIn .55s both}
+.delight .item:not([data-key=machine]){z-index:11!important;pointer-events:none}
+.award{position:absolute;left:360px;top:196px;width:1200px;height:675px;text-align:center;color:#fff2ba;pointer-events:none}
+.sunlight{position:absolute;inset:-36% 1%;background:repeating-conic-gradient(#ffc77c0d 0deg,#ffcd791f 2deg,transparent 5deg,transparent 11deg);mask-image:radial-gradient(transparent 17%,black 42%,transparent 70%);animation:sunTurn 65s linear infinite}
+.award:before,.award:after{content:'';position:absolute;inset:0 5%;border-radius:50%;border:2px solid #e1b57788;transform:rotate(-9deg);mask-image:linear-gradient(135deg,transparent,#000 24%,transparent 48%,#000 78%,transparent)}
+.award:after{transform:rotate(-6deg);inset:2% 4%;border-color:#ffdf943d}
+.banner,.motto{position:absolute;width:100%;display:flex;align-items:center;justify-content:center;gap:30px;font: bold 68px/1.3 'STKaiti','KaiTi',serif;letter-spacing:10px;text-shadow:0 4px 7px #460819}
+.banner{top:10%;animation:riseUp .68s both}.banner strong{max-width:900px;overflow-wrap:anywhere}
+.banner:before,.banner:after,.motto:before,.motto:after{content:'';height:15px;width:144px;background:linear-gradient(90deg,transparent,#fbd48b);clip-path:polygon(0 43%,84% 43%,91% 0,100% 50%,91% 100%,84% 57%,0 57%)}
+.banner:after,.motto:after{transform:scaleX(-1)}
+.motto{bottom:11%;font-size:47px;color:#ffdfa7;animation:riseUp .8s .32s both}
+.winningNumber{position:absolute;top:50%;left:50%;translate:-50% -50%;display:flex;justify-content:center;align-items:center;pointer-events:auto;cursor:default;z-index:1;filter:drop-shadow(0 5px 0 #a56423) drop-shadow(0 9px 0 #78300b) drop-shadow(0 19px 21px #2d0717a8)}
+.digit{display:inline-block;font:bold 396px/.98 'Times New Roman',serif;width:219px;background:linear-gradient(174deg,#ffd178 0%,#fff5ce 24%,#fff9e1 43%,#e4a445 53%,#ffd884 63%,#fff1bf 79%,#e7a557 91%);color:transparent;background-clip:text;-webkit-text-stroke:3px #ffe4aa;animation:popIn .72s cubic-bezier(.19,.84,.37,1.23) both}
+.digit:nth-child(2){animation-delay:.085s}.digit:nth-child(3){animation-delay:.17s}
+.twinkle{position:absolute;color:#ffe9ad;text-shadow:0 0 20px #ffd487;animation:spark 1.8s ease-in-out infinite}
+.collectTip{position:absolute;bottom:61px;text-align:center;width:100%;color:#fff0da;font:24px 'Microsoft YaHei';letter-spacing:5px;animation:fadeIn .8s 1.1s both}
+.returning .award>*:not(.winningNumber),.returning .award:before,.returning .award:after,.returning .collectTip,.returning .victory:before{animation:away .55s both}
+.returning .victory:before{animation-duration:.77s}
+@keyframes away{to{opacity:0}}@keyframes fadeIn{from{opacity:0}}@keyframes riseUp{from{opacity:0;transform:translateY(35px)}}
+@keyframes popIn{from{opacity:0;transform:translateY(66px) scale(.5) rotate(-7deg)}}
+@keyframes spark{0%,100%{opacity:.08;transform:scale(.4)}50%{opacity:1;transform:scale(1.1) rotate(32deg)}}
+
+
+/* Special prize stage */
+.royal{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .72s,visibility .72s;background:radial-gradient(ellipse at 50% 99%,#c45b4266,transparent 63%),radial-gradient(ellipse at 50% 37%,#f9bb74 2%,#b44946 36%,#791b35 65%,#380b22 100%)}
+.royal:before,.royal:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(92deg,#27031444 0,#ffce9b16 62px,#24081550 109px,#41051a11 181px);mask-image:linear-gradient(90deg,black,transparent 32%,transparent 68%,black)}
+.royal:after{inset:auto 0 0;height:17%;mask-image:none;background:radial-gradient(ellipse at 50% 30%,#642222c9 14%,#ffb66244 47%,transparent 72%)}
+.drawMode .jackpot .royal{opacity:1;visibility:visible}
+.drawMode .jackpot .item:not([data-key=machine]){filter:drop-shadow(0 0 16px #ffe6b78c)}
+.drawMode .jackpot .prizeStatus{color:#fff2bd;text-shadow:0 2px 5px #470a15}
+.drawMode .jackpot .switchPrize{background:#7b1e2b;color:#ffe5ab;box-shadow:0 0 12px #ffbd5f}
+.drawMode .jackpot .crown{width:45%;left:27.5%;top:-19.8%;filter:drop-shadow(0 0 15px #ffce78);animation:coronate .8s cubic-bezier(.19,.84,.37,1.16)}
+.drawMode .jackpot .wing{width:64%;left:-42%;top:4%;filter:drop-shadow(0 0 15px #ffdd8a80);transform:rotate(4deg)}
+.drawMode .jackpot .roses{filter:drop-shadow(0 6px 8px #48151b66)}
+.drawMode .jackpot [data-key=machine]::before{inset:-42%;background:repeating-conic-gradient(transparent 0deg,#ffe9935e 1deg,transparent 4deg,transparent 8deg)}
+.royalCrest{display:none}
+.jackpot .award .royalCrest{display:block;width:302px;top:-169px;left:449px;opacity:1;transform:none;animation:coronate .8s both;filter:drop-shadow(0 0 16px #ffbe6a99)}
+.jackpot .sunlight{background:repeating-conic-gradient(transparent 0deg,#ffcd7942 1deg,transparent 4deg,transparent 9deg)}
+.jackpot .banner{top:12%}
+.jackpot .victory:before{background:radial-gradient(ellipse,#551327ee 0%,#740921ed 35%,#3e0818be 74%,#34051787)}
+.goldDust i{position:absolute;line-height:1;color:#ffe6a6;border-radius:50%;background:#ffdaa0;box-shadow:0 0 9px #ffca73;animation:dazzle 3.4s ease-in-out infinite}
+.goldDust i:not(:empty){font-size:26px;background:none;box-shadow:none;text-shadow:0 0 15px #ffde88}
+.fringe{position:absolute;inset:0}.fringe.r{transform:scaleX(-1)}
+.fringe i{position:absolute;width:2px;top:0;background:linear-gradient(#f7c97833,#ffe5a0);transform-origin:top;animation:sway 5s ease-in-out infinite}
+.fringe i:before,.fringe i:after{content:'';position:absolute;bottom:-14px;width:16px;height:28px;left:-7px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(120deg,#fff2ab,#ea9131 48%,#fff7bb 50%,#efb053)}
+.fringe i:after{bottom:16px;width:8px;height:8px;left:-3px;border-radius:50%;clip-path:none}
+@keyframes sway{50%{transform:rotate(1.6deg)}}
+@keyframes dazzle{0%,100%{opacity:.1;transform:translateY(9px) scale(.56)}50%{opacity:.9;transform:translateY(-12px)}}
+@keyframes coronate{from{opacity:0;transform:translateY(-50px) scale(.73)}to{opacity:1;transform:scale(1)}}
+.royalCrest img{position:absolute;width:200%;height:200%;max-width:none}
+.orn.roses,.orn.wing,.orn.drop{mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(0deg,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
+.royalCrest,.orn.crown{mask-image:radial-gradient(ellipse,#000 51%,transparent 72%)}
+
+.hall,.air{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hall{opacity:0;visibility:hidden;transition:opacity .68s,visibility .68s}
+.hall img{position:absolute;width:101%;height:303%;left:-.5%;top:-1.5%}
+.venue3 img{top:-101.5%}.venue2 img{top:-201.5%}
+.drawMode [data-hall="4"] .venue4,.drawMode [data-hall="3"] .venue3,.drawMode [data-hall="2"] .venue2{opacity:1;visibility:visible}
+.air i{position:absolute;width:6px;height:6px;color:#fff2bb;background:#fff7bc;box-shadow:0 0 10px #ffd280;border-radius:50%;animation:driftUp 7s infinite ease-in-out}
+.air i:not(:empty){font:25px/1 Georgia;background:none;text-shadow:0 0 13px #fed681;width:auto;height:auto;box-shadow:none}
+.venue3 .air i{background:#ffe0eb;width:11px;height:17px;border-radius:100% 10% 85% 10%;animation-direction:reverse;box-shadow:0 0 7px #fcd9ea}
+.venue2 .air i{width:12px;height:12px;filter:blur(2px)}
+@keyframes driftUp{0%{opacity:0;transform:translate(10px,108px) rotate(0)}48%{opacity:.86;transform:translate(-18px,0) rotate(166deg)}100%{opacity:0;transform:translate(37px,-112px) rotate(298deg)}}
+[data-hall="4"] .prizeStatus{color:#ffecbd;text-shadow:0 2px 9px #1d1442}
+[data-hall="4"] .switchPrize{background:#192d59;color:#f6d8a3}
+[data-hall="3"] .switchPrize{background:#704e72;color:#fff3ce}
+[data-hall="2"] .switchPrize{background:#f9fae8;color:#57643e}
+[data-hall="4"] .wing{filter:drop-shadow(0 0 17px #ffe1a477)}
+[data-hall="4"] .victory:before{background:radial-gradient(ellipse,#152646fa 2%,#142851ed 35%,#0c1435aa 71%,#080e29a6)}
+[data-hall="3"] .victory:before{background:radial-gradient(ellipse,#512445fa 3%,#5c3155eb 35%,#51284cab 71%,#401d4099)}
+[data-hall="2"] .victory:before{background:radial-gradient(ellipse,#1c392ffa 2%,#304e3aee 35%,#334835ae 71%,#20372899)}
+#stage:is([data-hall="2"],[data-hall="3"],[data-hall="4"]) .item:not([data-key="machine"]){filter:drop-shadow(0 9px 11px #250f2661)}
+.crestPair{display:none;position:absolute;inset:0}
+.crestPair .orn{opacity:1;transform:none;left:7%;top:28%;width:24%;mask-image:radial-gradient(ellipse,#000 51%,transparent 72%)}
+.crestPair .orn img{position:absolute;width:200%;height:200%}
+.crestPair .orn:nth-child(2){left:auto;right:7%;transform:scaleX(-1)}
+[data-hall="4"] .crestPair.p4,[data-hall="3"] .crestPair.p3,[data-hall="2"] .crestPair.p2{display:block;animation:riseUp .7s both}
+.crestPair.p3 .orn{width:21%;top:32%;left:9%}
+.crestPair.p3 .orn:nth-child(2){left:auto;right:9%}
+.crestPair.p2 .orn{width:18%;top:33%;left:11%}
+.crestPair.p2 .orn:nth-child(2){left:auto;right:11%}
+.hall img{width:103%;height:309%;left:-1.5%;top:-1.5%}
+.venue3 img{top:-104.5%}.venue2 img{top:-207.5%}
+.hall:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 450px 54px at 50% 84%,#3f172a6e,transparent),radial-gradient(ellipse 196px 31px at 17% 88%,#371a235e,transparent),radial-gradient(ellipse 199px 30px at 83% 87%,#371a235e,transparent);pointer-events:none}
+.venue3 img,.venue2 img{filter:saturate(.87)}
+.crestPair .orn{left:0;width:22%;top:30%}.crestPair .orn:nth-child(2){right:0}
+.crestPair.p3 .orn{left:1%}.crestPair.p3 .orn:nth-child(2){right:1%}
+.crestPair.p2 .orn{left:3%}.crestPair.p2 .orn:nth-child(2){right:3%}
+
+.foreleg{mask-image:linear-gradient(to bottom,black 65%,#000d 75%,transparent 92%)}
+
+
+
+</style>
+<section id="landing" aria-label="婚礼中控"><div class="menuButtons"><small>A MOMENT OF LOVE</small><h1><img style="display:block;height:1.22em;width:auto;filter:drop-shadow(0 2px 0 #fff6)" alt="此刻，见证幸福" src="assets/title.png"></h1>
+<svg class="vow" aria-hidden="true" viewBox="0 0 400 42" fill="none" stroke-linecap="round"><path stroke="#b3814b" stroke-width="1.5" d="M2 28 Q107 10 181 23 C212 29 220 2 207 6 Q201 7 198 15 C184 -8 172 18 202 32 Q228 9 398 24"/><path stroke="#d2a369" d="M59 26 Q118 18 169 26 M235 26 Q289 18 353 27"/></svg><div class="gate"><button id="reception"><svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="3"/><circle cx="11" cy="12" r="2"/><path d="M4 23l7-6 4 3 7-8 7 8"/></svg>迎宾相册</button><button id="menuDraw"><svg viewBox="0 0 32 32"><path d="M5 15v13h22V15M2 10h28v5H2zM16 10v18M16 10Q3 10 7 4Q12 0 16 10Q20 0 25 4Q29 10 16 10"/></svg>幸运抽奖</button></div><div class="controls"><button id="pickPhotos">选择照片</button><input id="photos" hidden multiple type="file" accept="image/jpeg,image/png,image/webp"><button id="menuSettings">抽奖设置</button></div><button id="returnWelcome" hidden></button></div></section>
+<section id="home" hidden>
+ <nav><strong>婚礼抽奖</strong><span>活动设置</span><button id="settingsBack">返回首页</button><button id="historyHome">中奖记录</button></nav>
+ <div class="homeContent"><div class="intro"><h1>准备一场幸运相遇</h1><p>先设置奖项与全场号码，再进入现场页面。</p></div>
+ <form id="settingsForm">
+ <section class="card"><h2>全场号码池</h2><p class="muted">所有奖项共用此号码池。</p><div class="formRow"><label>号码方式<select id="poolMode"><option value="range">连续号码范围</option><option value="list">自定义号码列表</option></select></label><label>显示位数（不足补零）<input id="digits" type="number" min="1" max="6" value="3" required></label></div>
+ <div id="rangeFields" class="formRow"><label>起始号码<input id="poolStart" type="number" min="0" max="999999" required></label><label>结束号码<input id="poolEnd" type="number" min="0" max="999999" required></label></div>
+ <label id="listField" hidden>指定号码（逗号、空格或换行分隔）<textarea id="poolList" rows="4" placeholder="001, 008, 016, 286"></textarea></label>
+ <label>排除号码（可选）<textarea id="excluded" rows="2" placeholder="例如：013, 014"></textarea></label>
+ <label>本场缺席号码（可移除后恢复抽取）<textarea id="absentList" rows="1"></textarea></label><label class="switch"><input id="allowRepeat" type="checkbox">允许同一号码重复中奖</label><p class="muted">默认关闭：任何奖项中过奖的号码，将从后续抽取中排除。开启后仍受各奖项名额限制。</p><p id="poolSummary" class="summary"></p></section>
+ <section class="card"><h2>自定义奖项</h2><p class="muted">名称、名额和机身样式均可修改，拖动机身上方奖牌或点击两侧箭头切换。</p><div id="prizes"></div><button id="addPrize" type="button">＋ 添加奖项</button></section>
+ <div class="actions"><button class="primary" type="submit">保存设置</button><button id="enterDraw" type="button" class="primary">保存并进入抽奖页</button><button id="editLayout" type="button">调整素材布局</button><button id="backup" type="button">导出活动备份</button><label class="button">导入活动备份<input id="restore" type="file" accept=".json,application/json" hidden></label></div><p id="settingsStatus" role="status"></p>
+ <section class="card newRound"><h2>开始新一场</h2><p class="muted">按当前已保存的奖项和号码设置重新开始。清空中奖记录和本场缺席名单，恢复全部名额，素材布局保留。建议先导出活动备份。</p><button id="newRound" type="button">开始新一场…</button></section>
+ </form></div>
+</section>
+<div id="drawTools" hidden><div class="drawActions"><button id="returnHome">返回首页</button><button id="drawFullscreen">全屏</button></div><div id="drawDetails" hidden><label>当前奖项<select id="currentPrize"></select></label><span id="quota" aria-live="polite"></span><span id="drawFeedback" aria-live="polite"></span><span class="drawNote">左右拖动机身顶部切换奖项；点击机身红色按钮抽奖。</span></div></div>
+<dialog id="historyDialog"><div class="dialogHead"><h2>中奖记录</h2><button id="closeHistory">关闭</button></div><label>按奖项查看<select id="historyFilter"></select></label><div id="historyRows"></div><button id="exportHistory">导出中奖记录</button><p class="muted">记录按抽取时的奖项名称保存，修改奖项名称不会改写已有记录。</p></dialog>
+<div class="editor" hidden>
+  <header><strong>婚礼抽奖 <small>布局基础版</small></strong><div><button id="preview">预览布局</button><button id="fullscreen">全屏</button><button id="export">导出布局</button><label class="button">导入布局<input id="import" type="file" accept="application/json,.json" hidden></label></div></header>
+  <main><div class="workspace"><div id="viewport"><div id="stage" aria-label="1920乘1080婚礼画布"></div></div><p class="hint">拖动素材调整位置 · 拖动右下角圆点等比例缩放 · 方向键微调，Shift＋方向键移动10像素</p></div>
+  <aside><h2>布局调整</h2><p class="muted">画布 1920 × 1080<br>编辑时拖动素材；真实抽奖请从主页进入抽奖页。</p><div id="layers"></div><h3 id="selectedName"></h3><div class="fields"><label>横向位置 X<input id="x" type="number" step="1"></label><label>纵向位置 Y<input id="y" type="number" step="1"></label><label>宽度<input id="w" type="number" min="40" max="3000" step="1"></label><label>高度（等比例）<input id="h" type="number" min="40" step="1"></label></div><label class="rangeLabel">等比例调整大小<input id="size" type="range" min="60" max="1800" step="1"></label><label class="rangeLabel">画布背景<input id="background" type="color" value="#f5eae4"></label><button id="save" class="primary">保存当前布局</button><button id="reset">恢复初始布局</button><p id="status" role="status">布局会自动保存在当前浏览器。建议再导出一份布局文件。</p><p class="muted">预览时点击“返回编辑”继续调整。后续功能将沿用此布局。</p></aside></main>
+</div>
+<button id="back" hidden>返回编辑</button>
+<script src="src/assets.js"></script>
+<script src="src/prize-selector.js"></script>
+<script src="src/reel-engine.js"></script>
+<script src="src/machine-reels.js"></script>
+<script src="src/confetti.min.js"></script>
+<script src="src/celebration.js"></script>
+<script src="src/gala.js"></script>
+<script src="src/stage.js"></script>
+<script src="src/raffle-core.js"></script>
+<script src="src/settings.js"></script>
+
+<script src="src/navigation.js"></script>
+<style>
+#landing .menuButtons{align-items:center;width:auto;gap:0;color:#845634}
+.menuButtons small{font:clamp(11px,1.05vw,19px) Georgia;letter-spacing:.45em;text-indent:.45em}
+.menuButtons h1{font:500 clamp(38px,5.3vw,96px) 'STKaiti','KaiTi','SimSun',serif;letter-spacing:.19em;text-indent:.19em;margin:1.6vh 0 6vh}
+.gate{display:flex;gap:2vw}
+#landing .gate button{display:flex;align-items:center;justify-content:center;gap:.45em;letter-spacing:.1em;text-indent:0;width:clamp(150px,20vw,390px);min-height:clamp(60px,7vw,132px);border-radius:100px;font-size:clamp(17px,2vw,40px);font-weight:600;background:linear-gradient(145deg,#fffcf6,#ffefdc);color:#8c5237;border:1px solid #be9265;box-shadow:0 9px 24px #773f2024,inset 0 0 0 4px #fff8}
+.gate svg{width:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+#landing #menuDraw{background:linear-gradient(135deg,#bc795d,#994f41);color:white;box-shadow:0 9px 24px #773f2038,inset 0 0 0 4px #ffffff28}
+.controls{display:flex;gap:1.4em}#landing #pickPhotos,#landing #menuSettings{min-height:36px;font-size:clamp(14px,1.2vw,24px);margin-top:4vh;border:none;box-shadow:none;background:transparent;color:#74472d;letter-spacing:.12em}
+#landing #menuSettings:hover{background:#fff8}
+#showroom{position:fixed;inset:0;background:#100f0d;z-index:2147483647;touch-action:none}
+#showroom iframe{width:100%;height:100%;border:0;pointer-events:none}
+#leaveShow{position:absolute;top:3vh;left:2vw;background:#20191196;color:white;border:1px solid #fff6;border-radius:40px;font:clamp(15px,1.2vw,24px) 'Microsoft YaHei';padding:.65em 1.3em;cursor:pointer;transition:opacity .35s}
+#showroom.quiet{cursor:none}#showroom.quiet #leaveShow{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+
+#landing .menuButtons small{display:flex;align-items:center;gap:1.2em;font:normal clamp(10px,1.22vw,26px) Georgia,serif;letter-spacing:.36em;color:#87522f}
+.menuButtons small:before,.menuButtons small:after{content:'';width:4.3em;height:1px;background:linear-gradient(90deg,transparent,#b08050)}
+.menuButtons small:after{transform:rotate(180deg)}
+#landing h1{font:normal min(8.7vw,16vh) /1.22 STXingkai,'华文行楷',KaiTi,'STKaiti','Kaiti SC',serif;letter-spacing:.035em;text-indent:0;white-space:nowrap;color:#8e453a;margin:3.3vh 0 0;transform:rotate(-3deg);text-shadow:0 2px 0 #fff6}
+#landing h1 span{font-size:.79em;color:#874836;margin-right:-.28em}
+.vow{width:min(40vw,70vh);margin:0 0 5vh}
+@media(max-width:600px) and (orientation:portrait){#landing h1{font-size:12vw}.vow{width:62vw}.gate{flex-direction:column;gap:16px}#landing .gate button{width:215px}}
+</style>
+<div hidden id="showroom"><button id="leaveShow">‹　返回首页</button></div>
+<script src="src/welcome.js"></script><script type="text/plain" id="albumData"><!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>花间映像 · 婚礼暖场<~/title><style>body{margin:0;background:#100f0d;height:100vh;display:grid;place-items:center;overflow:hidden;cursor:none}canvas{width:min(100vw,177.777778vh);height:auto;display:block}<~/style><canvas id=screen><~/canvas><script src="src/album.js"><~/script><~/html></script></html>
